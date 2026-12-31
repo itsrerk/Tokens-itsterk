@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка оплаты — Tokens from Itsterk</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}.card{width:min(440px,calc(100% - 40px));border:1px solid #292929;border-radius:20px;background:#151515;padding:30px;text-align:center}.spinner{width:34px;height:34px;margin:25px auto;border:3px solid #444;border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}p{color:#999;line-height:1.6}.status{color:#fff;font-weight:700}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div>✦</div>
+    <h1>Проверяем оплату</h1>
+    <div class="spinner" id="spinner"></div>
+    <p class="status" id="status">Ожидаем подтверждение от платёжного сервиса…</p>
+    <p>Баланс пополнится только после статуса <b>paid</b>.</p>
+  </main>
+  <script>
+    const id=new URLSearchParams(location.search).get('payment');const status=document.querySelector('#status');const spinner=document.querySelector('#spinner');let tries=0;
+    async function check(){if(!id){status.textContent='Идентификатор платежа не найден.';spinner.style.display='none';return}try{const r=await fetch(`/api/payments/${encodeURIComponent(id)}/status`,{cache:'no-store'});const data=await r.json();if(data.status==='paid'){status.textContent='Оплата подтверждена. Баланс пополнен.';spinner.style.display='none';return}if(data.status==='canceled'||data.status==='failed'){status.textContent='Платёж отменён или отклонён.';spinner.style.display='none';return}tries++;if(tries<240)setTimeout(check,2500);else{status.textContent='Время ожидания истекло. Проверьте статус позже.';spinner.style.display='none'}}catch{tries++;if(tries<240)setTimeout(check,4000);else{status.textContent='Не удалось проверить статус платежа.';spinner.style.display='none'}}}check();
+  </script>
+</body>
+</html>

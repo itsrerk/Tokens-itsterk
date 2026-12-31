@@ -1,0 +1,24 @@
+{
+    "users":  {
+                  "32a3d06be473c5a1ecbe18ebb5a4acbd":  {
+                                                           "id":  "32a3d06be473c5a1ecbe18ebb5a4acbd",
+                                                           "email":  "darkatgold@gmail.com",
+                                                           "balance":  0,
+                                                           "createdAt":  "2026-12-31T18:07:35.389Z"
+                                                       }
+              },
+    "payments":  {
+                     "7dd9bae6-70df-41ae-b447-e1ead37c829f":  {
+                                                                  "id":  "7dd9bae6-70df-41ae-b447-e1ead37c829f",
+                                                                  "status":  "pending",
+                                                                  "email":  "darkatgold@gmail.com",
+                                                                  "tokens":  1000000,
+                                                                  "amount":  5,
+                                                                  "model":  "GPT-6 Luna вЂ” 5 в‚Ѕ / 1 РјР»РЅ",
+                                                                  "createdAt":  "2026-12-31T18:07:35.346Z"
+                                                              }
+                 },
+    "keyRequests":  {
+
+                    }
+}

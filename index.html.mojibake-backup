@@ -1,0 +1,175 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090a0b" />
+  <title>Tokens for Itsterk вЂ” РµРґРёРЅС‹Р№ РґРѕСЃС‚СѓРї Рє РЅРµР№СЂРѕСЃРµС‚СЏРј</title>
+  <style>
+    :root {
+      --bg: #08090a;
+      --bg-soft: #0d0f10;
+      --panel: #111315;
+      --panel-2: #171a1c;
+      --line: rgba(255,255,255,.1);
+      --text: #f4f5f2;
+      --muted: #929995;
+      --lime: #ffffff;
+      --lime-2: #cfcfcf;
+      --violet: #bdbdbd;
+      --red: #8d8d8d;
+      --radius: 20px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(calc(100% - 40px), var(--max)); margin: auto; }
+    .topline { background: var(--lime); color: #050505; font-weight: 800; font-size: 12px; letter-spacing: .04em; text-align: center; padding: 8px 16px; }
+    .nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(8,9,10,.82); backdrop-filter: blur(20px); }
+    .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 900; letter-spacing: -.045em; font-size: 17px; white-space: nowrap; }
+    .brand-mark { width: 26px; height: 26px; display: grid; place-items: center; background: var(--lime); color: #050505; border-radius: 8px; font-size: 15px; transform: rotate(-8deg); }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang { border: 1px solid var(--line); color: var(--muted); background: transparent; padding: 8px 11px; border-radius: 9px; }
+    .btn { border: 0; border-radius: 10px; padding: 11px 17px; font-weight: 800; transition: .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--lime); color: #050505; box-shadow: 0 0 25px rgba(255,255,255,.13); }
+    .btn-secondary { background: #fff; color: #101010; }
+    .btn-ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .hero { position: relative; overflow: hidden; min-height: 680px; border-bottom: 1px solid var(--line); }
+    .hero:before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 70px 70px; mask-image: linear-gradient(to bottom, black, transparent 80%); }
+    .hero-inner { min-height: 680px; display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 30px; position: relative; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--lime); text-transform: uppercase; letter-spacing: .13em; font-size: 11px; font-weight: 900; margin-bottom: 22px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 15px rgba(255,255,255,.8); }
+    h1 { font-size: clamp(48px, 7vw, 91px); letter-spacing: -.08em; line-height: .91; margin: 0 0 26px; max-width: 670px; }
+    h1 span { color: var(--lime); }
+    .hero-copy { font-size: 18px; color: var(--muted); max-width: 535px; margin: 0 0 30px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { color: #6e766f; font-size: 12px; margin-top: 16px; }
+    .scene { height: 510px; position: relative; display: grid; place-items: center; perspective: 1000px; }
+    .scene:after { content: ""; position: absolute; width: 370px; height: 80px; bottom: 55px; background: #fff; opacity: .12; filter: blur(44px); border-radius: 50%; }
+    .orb { width: 275px; height: 275px; position: relative; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-25deg); animation: float 7s ease-in-out infinite; }
+    .orb:before, .orb:after { content: ""; position: absolute; inset: 0; border-radius: 28%; border: 1px solid rgba(255,255,255,.55); box-shadow: 0 0 70px rgba(255,255,255,.1), inset 0 0 60px rgba(255,255,255,.08); }
+    .orb:before { transform: translateZ(50px) rotate(45deg); background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(18,18,18,.05)); }
+    .orb:after { transform: translateZ(-50px) rotate(45deg); background: rgba(255,255,255,.05); }
+    .ring { position: absolute; inset: -65px; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; transform: rotateX(60deg) rotateY(12deg); box-shadow: 0 0 30px rgba(255,255,255,.12); }
+    .ring.r2 { inset: -105px; opacity: .36; transform: rotateY(70deg) rotateX(20deg); }
+    .ring.r3 { inset: -135px; opacity: .18; transform: rotateX(80deg); }
+    .orb-code { position: absolute; z-index: 2; left: 36px; top: 84px; font: 700 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--lime); transform: translateZ(85px) rotate(-45deg); text-shadow: 0 0 15px var(--lime); }
+    @keyframes float { 0%,100% { transform: rotateX(58deg) rotateZ(-25deg) translateY(0); } 50% { transform: rotateX(61deg) rotateZ(-20deg) translateY(-18px); } }
+    .ticker { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); overflow: hidden; white-space: nowrap; color: #6f7772; font: 700 11px ui-monospace, monospace; padding: 13px 0; }
+    .ticker-track { display: inline-block; animation: ticker 25s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .section { padding: 110px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 38px; }
+    h2 { font-size: clamp(34px, 5vw, 58px); letter-spacing: -.07em; line-height: .98; margin: 0; }
+    .section-lead { color: var(--muted); max-width: 410px; margin: 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { min-height: 260px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); padding: 24px; border-radius: var(--radius); position: relative; overflow: hidden; }
+    .feature:after { content: ""; position: absolute; width: 130px; height: 130px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; right: -40px; bottom: -45px; box-shadow: 0 0 0 20px rgba(255,255,255,.025), 0 0 0 40px rgba(255,255,255,.018); }
+    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; color: var(--lime); background: rgba(255,255,255,.1); border-radius: 11px; font-size: 20px; margin-bottom: 34px; }
+    h3 { font-size: 19px; margin: 0 0 9px; letter-spacing: -.03em; }
+    .feature p { color: var(--muted); margin: 0; font-size: 14px; max-width: 280px; }
+    .savings { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: center; }
+    .savings-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.1), transparent 45%), var(--panel); }
+    .bar-label { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-top:23px; }
+    .bar { height: 12px; background: #252827; border-radius: 99px; margin-top: 9px; overflow:hidden; }
+    .bar i { display:block; height:100%; border-radius: inherit; background:var(--lime); width: 18%; }
+    .bar.red i { background: #747a77; width: 84%; }
+    .big-price { font-size: 47px; letter-spacing: -.08em; font-weight: 900; }
+    .model-controls { display:flex; gap: 8px; flex-wrap:wrap; margin-bottom:18px; }
+    .filter { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius:99px; padding:8px 13px; font-size:13px; }
+    .filter.active, .filter:hover { background: var(--lime); color:#050505; border-color:var(--lime); }
+    .model-table-wrap { border:1px solid var(--line); border-radius:var(--radius); overflow:auto; background:var(--panel); }
+    table { width:100%; border-collapse: collapse; min-width: 700px; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align:left; font-size:14px; }
+    th { color:#777e79; font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+    tr:last-child td { border:0; }
+    td:not(:first-child) { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .model-name { font-weight:800; }
+    .model-id { display:block; color:#737a75; font:11px ui-monospace,monospace; margin-top:3px; }
+    .copy { border:0; background:transparent; color:#737a75; padding:5px; float:right; }
+    .copy:hover { color:var(--lime); }
+    .calculator { display:grid; grid-template-columns: 1fr 1fr; gap:15px; }
+    .calc-card, .code-card { border:1px solid var(--line); background:var(--panel); padding:25px; border-radius:var(--radius); }
+    label { color:var(--muted); font-size:13px; display:block; margin: 0 0 8px; }
+    input, select { width:100%; color:var(--text); background:#0a0b0c; border:1px solid var(--line); border-radius:10px; padding:12px; outline:none; }
+    input:focus, select:focus { border-color:var(--lime); }
+    .calc-result { margin-top:25px; padding-top:22px; border-top:1px solid var(--line); }
+    .calc-result strong { font-size:42px; letter-spacing:-.07em; display:block; color:var(--lime); }
+    .tabs { display:flex; gap:8px; margin-bottom:18px; }
+    .tab { padding:9px 12px; border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:8px; }
+    .tab.active { color:#050505; background:var(--lime); border-color:var(--lime); }
+    pre { background:#08090a; border:1px solid var(--line); border-radius:12px; color:#b9c4bc; overflow:auto; padding:17px; min-height:170px; font:12px/1.7 ui-monospace,monospace; }
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    details { border:1px solid var(--line); background:var(--panel); border-radius:13px; padding:16px 18px; }
+    summary { cursor:pointer; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:15px; }
+    summary:after { content:'+'; color:var(--lime); font-size:20px; line-height:1; }
+    details[open] summary:after { content:'в€’'; }
+    details p { color:var(--muted); font-size:14px; margin:13px 0 0; }
+    .final { padding:110px 0; text-align:center; background: radial-gradient(circle at 50% 100%, rgba(255,255,255,.09), transparent 42%); }
+    .final h2 { max-width:670px; margin:0 auto 24px; }
+    footer { padding:35px 0; color:var(--muted); font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .footer-links { display:flex; gap:18px; }
+    .modal { position:fixed; inset:0; z-index:30; display:none; place-items:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); }
+    .modal.show { display:grid; }
+    .modal-card { width:min(100%, 450px); border:1px solid var(--line); border-radius:22px; background:#121415; padding:28px; box-shadow:0 30px 100px #000; position:relative; }
+    .close { position:absolute; top:15px; right:15px; border:0; color:var(--muted); background:transparent; font-size:22px; }
+    .form-row { margin:15px 0; }
+    .toast { position:fixed; right:20px; bottom:20px; z-index:40; background:var(--lime); color:#050505; padding:12px 17px; border-radius:10px; font-weight:800; transform:translateY(100px); transition:.25s; }
+    .toast.show { transform:translateY(0); }
+    @media (max-width: 850px) { .nav-links { display:none; } .hero-inner, .savings, .calculator { grid-template-columns:1fr; } .scene { height:370px; } .orb { transform:scale(.72) rotateX(58deg) rotateZ(-25deg); } .hero { min-height:auto; } .hero-inner { padding:80px 0 30px; } .feature-grid, .faq-grid { grid-template-columns:1fr; } .section-head { display:block; } .section-lead { margin-top:18px; } h1 { font-size:58px; } }
+    @media (max-width: 510px) { .container { width:min(calc(100% - 28px), var(--max)); } .nav-actions .btn-ghost { display:none; } h1 { font-size:49px; } .section { padding:75px 0; } .hero-copy { font-size:16px; } }
+  </style>
+</head>
+<body>
+  <div class="topline">TOKENS FOR ITSTERK // Р•Р”РРќР«Р™ API Р”РћРЎРўРЈРџ Рљ Р›РЈР§РЁРРњ РњРћР”Р•Р›РЇРњ</div>
+  <nav class="nav"><div class="container nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">вњ¦</span>Tokens for Itsterk</a>
+    <div class="nav-links"><a href="#about">Р’РѕР·РјРѕР¶РЅРѕСЃС‚Рё</a><a href="#models">РњРѕРґРµР»Рё</a><a href="#docs">Р”РѕРєСѓРјРµРЅС‚Р°С†РёСЏ</a><a href="#faq">FAQ</a></div>
+    <div class="nav-actions"><button class="lang" id="lang">RU</button><button class="btn btn-ghost" data-modal>Р’РѕР№С‚Рё</button><button class="btn btn-primary" data-modal>РЎРѕР·РґР°С‚СЊ РєР»СЋС‡</button></div>
+  </div></nav>
+  <main id="top">
+    <section class="hero"><div class="container hero-inner">
+      <div><div class="eyebrow"><i class="dot"></i> AI infrastructure for people</div><h1>РњРЅРѕРіРѕ РјРѕРґРµР»РµР№.<br><span>РћРґРёРЅ РєР»СЋС‡.</span></h1><p class="hero-copy">РџРѕРґРєР»СЋС‡Р°Р№С‚Рµ GPT, Claude, Gemini Рё DeepSeek С‡РµСЂРµР· РµРґРёРЅС‹Р№ API. РџР»Р°С‚РёС‚Рµ С‚РѕР»СЊРєРѕ Р·Р° РёСЃРїРѕР»СЊР·РѕРІР°РЅРЅС‹Рµ С‚РѕРєРµРЅС‹ Рё СЂР°Р±РѕС‚Р°Р№С‚Рµ С‚Р°Рј, РіРґРµ СѓРґРѕР±РЅРѕ.</p><div class="hero-cta"><button class="btn btn-primary" data-modal>РџРѕР»СѓС‡РёС‚СЊ API-РєР»СЋС‡ в†—</button><a class="btn btn-ghost" href="#docs">РћС‚РєСЂС‹С‚СЊ РґРѕРєСѓРјРµРЅС‚Р°С†РёСЋ</a></div><div class="hero-note">Р‘РµР· РїРѕРґРїРёСЃРєРё В· Р‘Р°Р»Р°РЅСЃ РЅРµ СЃРіРѕСЂР°РµС‚ В· РћРїР»Р°С‚Р° РїРѕ С„Р°РєС‚Сѓ</div></div>
+      <div class="scene"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orb"><div class="orb-code">01001<br>10110<br>AI / 01<br>11001</div></div></div>
+    </div></section>
+    <div class="ticker"><div class="ticker-track">&nbsp;&nbsp; GPT-6.3 ASTRA &nbsp;вЂў&nbsp; CLAUDE OPUS 5.6 &nbsp;вЂў&nbsp; GEMINI 4 &nbsp;вЂў&nbsp; DEEPSEEK V4.1 &nbsp;вЂў&nbsp; GLM-5.4 &nbsp;вЂў&nbsp; QWEN4 MAX &nbsp;вЂў&nbsp; GPT-6.3 ASTRA &nbsp;вЂў&nbsp; CLAUDE OPUS 5.6 &nbsp;вЂў&nbsp; GEMINI 4 &nbsp;вЂў&nbsp; DEEPSEEK V4.1 &nbsp;вЂў&nbsp; GLM-5.4 &nbsp;вЂў&nbsp; QWEN4 MAX &nbsp;&nbsp;</div></div>
+    <section class="section" id="about"><div class="container"><div class="section-head"><h2>РЎРґРµР»Р°РЅРѕ РґР»СЏ<br>СЂРµР°Р»СЊРЅРѕР№ СЂР°Р±РѕС‚С‹.</h2><p class="section-lead">Р’СЃРµ РЅРµРѕР±С…РѕРґРёРјС‹Рµ РјРѕРґРµР»Рё Рё РёРЅСЃС‚СЂСѓРјРµРЅС‚С‹ РІ РѕРґРЅРѕРј РїРѕРЅСЏС‚РЅРѕРј РёРЅС‚РµСЂС„РµР№СЃРµ вЂ” РѕС‚ РїРµСЂРІРѕРіРѕ Р·Р°РїСЂРѕСЃР° РґРѕ РїСЂРѕРґР°РєС€РµРЅР°.</p></div><div class="feature-grid"><article class="feature"><div class="feature-icon">вЊЃ</div><h3>РћРґРёРЅ API РґР»СЏ РІСЃРµРіРѕ</h3><p>РџРµСЂРµРєР»СЋС‡Р°Р№С‚РµСЃСЊ РјРµР¶РґСѓ РјРѕРґРµР»СЏРјРё Р±РµР· РїРµСЂРµРїРёСЃС‹РІР°РЅРёСЏ РёРЅС‚РµРіСЂР°С†РёРё Рё РґРµСЂР¶РёС‚Рµ РѕРґРёРЅ РєР»СЋС‡ РґР»СЏ РїСЂРѕРµРєС‚Р°.</p></article><article class="feature"><div class="feature-icon">в—€</div><h3>РњРµРЅСЊС€Рµ СЂР°СЃС…РѕРґРѕРІ</h3><p>РџСЂРѕР·СЂР°С‡РЅС‹Рµ С†РµРЅС‹, РєРµС€РёСЂРѕРІР°РЅРёРµ РєРѕРЅС‚РµРєСЃС‚Р° Рё РѕРїР»Р°С‚Р° С‚РѕР»СЊРєРѕ Р·Р° С„Р°РєС‚РёС‡РµСЃРєРёРµ Р·Р°РїСЂРѕСЃС‹.</p></article><article class="feature"><div class="feature-icon">в†—</div><h3>РўР°Рј, РіРґРµ РІС‹ СЂР°Р±РѕС‚Р°РµС‚Рµ</h3><p>РџРѕРґРєР»СЋС‡Р°Р№С‚Рµ Tokens for Itsterk Рє IDE, СЃРѕР±СЃС‚РІРµРЅРЅРѕРјСѓ РїСЂРёР»РѕР¶РµРЅРёСЋ, Claude Code, OpenCode РёР»Рё Р»СЋР±РѕРјСѓ SDK.</p></article></div></div></section>
+    <section class="section"><div class="container savings"><div><div class="eyebrow">Р­РљРћРќРћРњРРЇ РќРђ РРќР¤Р РђРЎРўР РЈРљРўРЈР Р•</div><h2>РњРѕС‰РЅРѕСЃС‚СЊ Р±РµР·<br>Р»РёС€РЅРёС… СЂР°СЃС…РѕРґРѕРІ.</h2><p class="section-lead" style="margin-top:20px">РЎСЂР°РІРЅРёС‚Рµ СЃС‚РѕРёРјРѕСЃС‚СЊ РѕРґРёРЅР°РєРѕРІРѕРіРѕ СЃС†РµРЅР°СЂРёСЏ Рё РѕСЃС‚Р°РІСЊС‚Рµ Р±СЋРґР¶РµС‚ РЅР° СЂР°Р·РІРёС‚РёРµ РїСЂРѕРґСѓРєС‚Р°.</p><a class="btn btn-primary" style="display:inline-block;margin-top:25px" href="#calculator">Р Р°СЃСЃС‡РёС‚Р°С‚СЊ СЃС‚РѕРёРјРѕСЃС‚СЊ</a></div><div class="savings-card"><div style="color:var(--muted);font-size:13px">1 РјР»РЅ РІС…РѕРґРЅС‹С… С‚РѕРєРµРЅРѕРІ В· Р±Р°Р·РѕРІС‹Р№ С‚Р°СЂРёС„</div><div class="bar-label"><span>Tokens for Itsterk</span><b>5,00 в‚Ѕ</b></div><div class="bar"><i></i></div><div class="bar-label"><span>РџСЂРµРјРёСѓРј-РјРѕРґРµР»СЊ</span><b>35,00 в‚Ѕ</b></div><div class="bar red"><i></i></div><div style="border-top:1px solid var(--line);margin-top:25px;padding-top:22px"><span style="color:var(--muted);font-size:13px">Р‘Р°Р·РѕРІР°СЏ СЃС‚Р°РІРєР° Tokens for Itsterk</span><div class="big-price">5 в‚Ѕ <small style="font-size:18px;letter-spacing:0">/ 1 РјР»РЅ С‚РѕРєРµРЅРѕРІ</small></div></div></div></div></section>
+    <section class="section" id="models"><div class="container"><div class="section-head"><div><div class="eyebrow">CATALOG / 2026</div><h2>Р¦РµРЅС‹ РЅР° РјРѕРґРµР»Рё.</h2></div><p class="section-lead">Р‘Р°Р·РѕРІС‹Р№ РѕСЂРёРµРЅС‚РёСЂ вЂ” РѕС‚ <b style="color:var(--text)">5 в‚Ѕ Р·Р° 1 РјР»РЅ РІС…РѕРґРЅС‹С… С‚РѕРєРµРЅРѕРІ</b>. Р”РѕСЂРѕРіРёРµ РјРѕРґРµР»Рё СЃС‚РѕСЏС‚ Р±РѕР»СЊС€Рµ, Р° РєРµС€РёСЂРѕРІР°РЅРЅС‹Р№ РєРѕРЅС‚РµРєСЃС‚ вЂ” РґРµС€РµРІР»Рµ.</p></div><div class="model-controls" id="filters"><button class="filter active" data-family="all">Р’СЃРµ</button><button class="filter" data-family="GPT">GPT</button><button class="filter" data-family="Claude">Claude</button><button class="filter" data-family="Gemini">Gemini</button><button class="filter" data-family="DeepSeek">DeepSeek</button><button class="filter" data-family="GLM">GLM</button><button class="filter" data-family="Qwen">Qwen</button></div><div class="model-table-wrap"><table><thead><tr><th>РњРѕРґРµР»СЊ</th><th>Р’С…РѕРґ / 1 РјР»РЅ</th><th>РљРµС€ / 1 РјР»РЅ</th><th>Р’С‹С…РѕРґ / 1 РјР»РЅ</th></tr></thead><tbody id="modelRows"></tbody></table></div></div></section>
+    <section class="section" id="calculator"><div class="container"><div class="section-head"><h2>РЎРєРѕР»СЊРєРѕ СЌС‚Рѕ<br>Р±СѓРґРµС‚ СЃС‚РѕРёС‚СЊ?</h2><p class="section-lead">РћС†РµРЅРёС‚Рµ РїСЂРёРјРµСЂРЅС‹Р№ СЂР°СЃС…РѕРґ РґР»СЏ РІР°С€РµРіРѕ СЃС†РµРЅР°СЂРёСЏ. Р¤Р°РєС‚РёС‡РµСЃРєР°СЏ СЃСѓРјРјР° Р·Р°РІРёСЃРёС‚ РѕС‚ РєРѕРЅС‚РµРєСЃС‚Р° Рё РєРµС€РёСЂРѕРІР°РЅРёСЏ.</p></div><div class="calculator"><div class="calc-card"><label for="model">РњРѕРґРµР»СЊ</label><select id="model"><option value="5,15">DeepSeek V4.1 Flash 1214</option><option value="5,15">GPT-6 Luna</option><option value="28,90">Claude Sonnet 5.6</option><option value="22,70">GLM-5.4</option><option value="12,40">Qwen4-Max</option></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px"><div><label for="inputTokens">Р’С…РѕРґ, РјР»РЅ С‚РѕРєРµРЅРѕРІ</label><input id="inputTokens" type="number" min="0" step=".01" value="1"></div><div><label for="outputTokens">Р’С‹С…РѕРґ, РјР»РЅ С‚РѕРєРµРЅРѕРІ</label><input id="outputTokens" type="number" min="0" step=".01" value=".25"></div></div><div class="calc-result"><span style="color:var(--muted);font-size:13px">РћСЂРёРµРЅС‚РёСЂРѕРІРѕС‡РЅР°СЏ СЃС‚РѕРёРјРѕСЃС‚СЊ</span><strong id="calcResult">8,75 в‚Ѕ</strong><span style="font-size:12px;color:#6e766f">Р±РµР· СѓС‡С‘С‚Р° СЃРєРёРґРѕРє Рё РєРµС€РёСЂРѕРІР°РЅРёСЏ</span></div></div><div class="code-card" id="docs"><div class="tabs"><button class="tab active" data-code="curl">cURL</button><button class="tab" data-code="js">JavaScript</button><button class="tab" data-code="python">Python</button></div><pre id="codeBlock"></pre><button class="btn btn-primary" id="copyCode">РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РїСЂРёРјРµСЂ</button></div></div></div></section>
+    <section class="section" id="faq"><div class="container"><div class="section-head"><h2>Р§Р°СЃС‚С‹Рµ<br>РІРѕРїСЂРѕСЃС‹.</h2><p class="section-lead">РќРµ РЅР°С€Р»Рё РѕС‚РІРµС‚? РќР°РїРёС€РёС‚Рµ РІ РїРѕРґРґРµСЂР¶РєСѓ вЂ” РєРѕРјР°РЅРґР° РїРѕРјРѕР¶РµС‚ СЃ РїРѕРґРєР»СЋС‡РµРЅРёРµРј Рё РЅР°СЃС‚СЂРѕР№РєРѕР№.</p></div><div class="faq-grid"><details open><summary>Р§С‚Рѕ С‚Р°РєРѕРµ Tokens for Itsterk?</summary><p>Р­С‚Рѕ РµРґРёРЅС‹Р№ С€Р»СЋР· Рє РЅРµСЃРєРѕР»СЊРєРёРј AI-РјРѕРґРµР»СЏРј. Р’С‹ РёСЃРїРѕР»СЊР·СѓРµС‚Рµ РѕРґРёРЅ API-РєР»СЋС‡ Рё РІС‹Р±РёСЂР°РµС‚Рµ РЅСѓР¶РЅСѓСЋ РјРѕРґРµР»СЊ РґР»СЏ РєР°Р¶РґРѕРіРѕ Р·Р°РїСЂРѕСЃР°.</p></details><details><summary>Р‘Р°Р»Р°РЅСЃ СЃРіРѕСЂР°РµС‚?</summary><p>РќРµС‚. РџРѕРїРѕР»РЅРµРЅРЅС‹Р№ Р±Р°Р»Р°РЅСЃ РЅРµ РѕРіСЂР°РЅРёС‡РµРЅ РїРѕ СЃСЂРѕРєСѓ РґРµР№СЃС‚РІРёСЏ Рё СЃРїРёСЃС‹РІР°РµС‚СЃСЏ С‚РѕР»СЊРєРѕ Р·Р° СѓСЃРїРµС€РЅС‹Рµ Р·Р°РїСЂРѕСЃС‹.</p></details><details><summary>РњРѕР¶РЅРѕ Р»Рё РїРѕРґРєР»СЋС‡РёС‚СЊ Рє СЃРІРѕРµРјСѓ РїСЂРёР»РѕР¶РµРЅРёСЋ?</summary><p>Р”Р°. API СЃРѕРІРјРµСЃС‚РёРј СЃ OpenAI SDK, Р° РІ РґРѕРєСѓРјРµРЅС‚Р°С†РёРё РµСЃС‚СЊ РіРѕС‚РѕРІС‹Рµ РїСЂРёРјРµСЂС‹ РґР»СЏ JavaScript, Python Рё cURL.</p></details><details><summary>РЎРѕС…СЂР°РЅСЏСЋС‚СЃСЏ Р»Рё РјРѕРё СЃРѕРѕР±С‰РµРЅРёСЏ?</summary><p>РџРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РґР°РЅРЅС‹Рµ РЅРµ РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ РґР»СЏ РѕР±СѓС‡РµРЅРёСЏ РјРѕРґРµР»РµР№. Р”Р»СЏ РєРѕРјРјРµСЂС‡РµСЃРєРѕРіРѕ РїСЂРѕРµРєС‚Р° РјРѕР¶РЅРѕ РІРєР»СЋС‡РёС‚СЊ РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РЅР°СЃС‚СЂРѕР№РєРё РїСЂРёРІР°С‚РЅРѕСЃС‚Рё.</p></details></div></div></section>
+    <section class="final"><div class="container"><div class="eyebrow">READY WHEN YOU ARE</div><h2>РќР°С‡РЅРёС‚Рµ СЃРѕР±РёСЂР°С‚СЊ<br><span style="color:var(--lime)">РЅРѕРІРѕРµ.</span></h2><p class="hero-copy" style="margin-left:auto;margin-right:auto">РћРґРёРЅ РєР»СЋС‡. Р”РµСЃСЏС‚РєРё РјРѕРґРµР»РµР№. РќРѕР»СЊ Р»РёС€РЅРµР№ СЃР»РѕР¶РЅРѕСЃС‚Рё.</p><button class="btn btn-primary" data-modal>РЎРѕР·РґР°С‚СЊ Р±РµСЃРїР»Р°С‚РЅС‹Р№ РєР»СЋС‡ в†—</button></div></section>
+  </main>
+  <footer><div class="container footer-inner"><div class="brand"><span class="brand-mark">вњ¦</span>Tokens for Itsterk</div><div>В© 2026 Tokens for Itsterk. Р’СЃРµ СЃРёСЃС‚РµРјС‹ СЂР°Р±РѕС‚Р°СЋС‚.</div><div class="footer-links"><a href="#faq">FAQ</a><a href="#docs">API</a><a href="#top">РќР°РІРµСЂС… в†‘</a></div></div></footer>
+  <div class="modal" id="modal"><div class="modal-card"><button type="button" class="close" id="closeModal">Г—</button><div class="eyebrow">TOKENS FOR ITSTERK ACCOUNT</div><h2 style="font-size:34px">РЎРѕР·РґР°С‚СЊ РєР»СЋС‡.</h2><p style="color:var(--muted);font-size:14px">Р”РµРјРѕ-С„РѕСЂРјР° РёРЅС‚РµСЂС„РµР№СЃР°. Р”Р»СЏ РЅР°СЃС‚РѕСЏС‰РµР№ СЂРµРіРёСЃС‚СЂР°С†РёРё РїРѕРґРєР»СЋС‡РёС‚Рµ backend.</p><form id="signup" action="" onsubmit="return false;"><div class="form-row"><label>Email</label><input type="email" placeholder="you@company.com" required></div><div class="form-row"><label>РќР°Р·РІР°РЅРёРµ РїСЂРѕРµРєС‚Р°</label><input type="text" placeholder="РњРѕР№ AI-РїСЂРѕРµРєС‚" required></div><button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">РџРѕР»СѓС‡РёС‚СЊ API-РєР»СЋС‡ в†’</button></form></div></div>
+  <div class="toast" id="toast">РЎРєРѕРїРёСЂРѕРІР°РЅРѕ</div>
+  <script>
+    const models = [
+      ['GPT-6.3 Astra','gpt-6.3-astra','35,00 в‚Ѕ','7,00 в‚Ѕ','120,00 в‚Ѕ','GPT'],['GPT-6.2 Sol','gpt-6.2-sol','15,00 в‚Ѕ','3,00 в‚Ѕ','45,00 в‚Ѕ','GPT'],['GPT-6.1 Terra','gpt-6.1-terra','8,00 в‚Ѕ','1,60 в‚Ѕ','25,00 в‚Ѕ','GPT'],['GPT-6 Luna','gpt-6-luna','5,00 в‚Ѕ','1,00 в‚Ѕ','15,00 в‚Ѕ','GPT'],
+      ['Claude Opus 5.6','claude-opus-5-6','70,00 в‚Ѕ','7,00 в‚Ѕ','250,00 в‚Ѕ','Claude'],['Claude Sonnet 5.6','claude-sonnet-5-6','28,00 в‚Ѕ','2,80 в‚Ѕ','90,00 в‚Ѕ','Claude'],['Claude Haiku 5.5','claude-haiku-5-5','6,00 в‚Ѕ','0,60 в‚Ѕ','18,00 в‚Ѕ','Claude'],['Gemini 4 Helium','gemini-4-helium','8,00 в‚Ѕ','0,80 в‚Ѕ','25,00 в‚Ѕ','Gemini'],['Gemini 4 Neon','gemini-4-neon','18,00 в‚Ѕ','1,80 в‚Ѕ','60,00 в‚Ѕ','Gemini'],['DeepSeek V4.1 Flash 1214','deepseek-v4.1-flash-1214','5,00 в‚Ѕ','0,50 в‚Ѕ','15,00 в‚Ѕ','DeepSeek'],['GLM-5.4','glm-5.4','22,00 в‚Ѕ','2,20 в‚Ѕ','70,00 в‚Ѕ','GLM'],['Qwen4-Max','qwen4-max','12,00 в‚Ѕ','1,20 в‚Ѕ','40,00 в‚Ѕ','Qwen']
+    ];
+    const rows = document.querySelector('#modelRows');
+    function renderModels(family='all') { rows.innerHTML = models.filter(m=>family==='all'||m[5]===family).map(m=>`<tr><td><span class="model-name">${m[0]}</span><span class="model-id">${m[1]} <button class="copy" data-copy="${m[1]}" title="РЎРєРѕРїРёСЂРѕРІР°С‚СЊ ID">в§‰</button></span></td><td>${m[2]}</td><td>${m[3]}</td><td>${m[4]}</td></tr>`).join(''); }
+    renderModels();
+    document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderModels(b.dataset.family)}));
+    const toast=document.querySelector('#toast'); function showToast(text='РЎРєРѕРїРёСЂРѕРІР°РЅРѕ') {toast.textContent=text;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
+    document.addEventListener('click', e=>{const b=e.target.closest('[data-copy]');if(b){navigator.clipboard?.writeText(b.dataset.copy);showToast('ID РјРѕРґРµР»Рё СЃРєРѕРїРёСЂРѕРІР°РЅ')}});
+    const modal=document.querySelector('#modal'); document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>modal.classList.add('show'))); document.querySelector('#closeModal').addEventListener('click',()=>modal.classList.remove('show')); modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+    document.querySelector('#signup').addEventListener('submit',e=>{e.preventDefault();modal.classList.remove('show');showToast('Р”РµРјРѕ-РєР»СЋС‡ СЃРѕР·РґР°РЅ');e.target.reset()});
+     const code={curl:`curl https://api.tokensforitsterk.ru/v1/chat/completions \\\n  -H "Authorization: Bearer tf-your-api-key" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"gpt-6-luna","messages":[{"role":"user","content":"Hello"}]}'`,js:`import OpenAI from "openai";\n\nconst client = new OpenAI({\n  apiKey: process.env.TOKENS_FOR_ITSTERK_API_KEY,\n  baseURL: "https://api.tokensforitsterk.ru/v1"\n});\n\nconst response = await client.chat.completions.create({\n  model: "gpt-6-luna", messages: [{ role: "user", content: "Hello" }]\n});`,python:`from openai import OpenAI\n\nclient = OpenAI(\n    api_key="tf-your-api-key",\n    base_url="https://api.tokensforitsterk.ru/v1"\n)\nresponse = client.chat.completions.create(\n    model="gpt-6-luna",\n    messages=[{"role": "user", "content": "Hello"}]\n)`};
+    const codeBlock=document.querySelector('#codeBlock'); function setCode(k){codeBlock.textContent=code[k]} setCode('curl');document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');setCode(t.dataset.code)}));document.querySelector('#copyCode').addEventListener('click',()=>{navigator.clipboard?.writeText(codeBlock.textContent);showToast('РџСЂРёРјРµСЂ СЃРєРѕРїРёСЂРѕРІР°РЅ')});
+    function calc(){const [input,output]=document.querySelector('#model').value.split(',').map(Number);const total=(Number(document.querySelector('#inputTokens').value||0)*input+Number(document.querySelector('#outputTokens').value||0)*output);document.querySelector('#calcResult').textContent=total.toLocaleString('ru-RU',{style:'currency',currency:'RUB'})} document.querySelectorAll('#calculator input,#model').forEach(x=>x.addEventListener('input',calc)); calc();
+    document.querySelector('#lang').addEventListener('click',e=>{e.target.textContent=e.target.textContent==='RU'?'EN':'RU';showToast('РЇР·С‹Рє РёРЅС‚РµСЂС„РµР№СЃР° РїРµСЂРµРєР»СЋС‡С‘РЅ')});
+  </script>
+</body>
+</html>
+
